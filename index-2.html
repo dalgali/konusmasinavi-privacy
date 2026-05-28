@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konuşma Sınavı – Gizlilik Politikası</title>
+  <meta name="description" content="Konuşma Sınavı gizlilik politikası. Türkçe konuşma sınavı, edebiyat konuşma sınavı, İngilizce konuşma sınavı, konuşma sınavı ölçeği ve MEB konuşma sınavı değerlendirme uygulaması için yerel veri saklama, iCloud senkronizasyonu, dışa aktarma ve güvenlik bilgileri." />
+  <meta name="keywords" content="konuşma sınavı, konuşma sınavı ölçeği, Türkçe konuşma sınavı, edebiyat konuşma sınavı, Türk Dili ve Edebiyatı konuşma sınavı, İngilizce konuşma sınavı, MEB konuşma sınavı, konuşma sınavı değerlendirme, konuşma sınavı rubriği, konuşma sınavı değerlendirme ölçeği, öğretmen uygulaması" />
+  <style>
+    :root {
+      --blue: #0077FF;
+      --blue-dark: #1449D1;
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --text: #1c1c1e;
+      --text-secondary: #6c6c72;
+      --border: #e5e5ea;
+      --accent: #ff9f1c;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141416;
+        --card: #1c1c1e;
+        --text: #f2f2f7;
+        --text-secondary: #98989f;
+        --border: #2c2c2e;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #0077FF, #1449D1);
+      padding: 64px 24px 80px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero-icon {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      margin: 0 auto 16px;
+      display: block;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      text-decoration: none;
+    }
+
+    .hero-app-title {
+      display: block;
+      margin-bottom: 4px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-download-link {
+      display: inline-block;
+      width: fit-content;
+      margin: 2px auto 14px;
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .hero-download-link:hover,
+    .hero-app-title:hover {
+      text-decoration: underline;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      opacity: 0.85;
+      max-width: 560px;
+      margin: 0 auto 18px;
+    }
+
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 70px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--blue);
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 26px;
+      border: 1px solid var(--border);
+    }
+
+    .card-inner {
+      padding: 18px 20px;
+    }
+
+    .card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .list {
+      padding: 8px 0 0;
+    }
+
+    .list-item {
+      display: flex;
+      gap: 12px;
+      padding: 10px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .list-item:first-child { border-top: none; }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .callout {
+      background: #fff7eb;
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: #7a4b00;
+      margin-top: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .grid-item {
+      background: var(--card);
+      padding: 16px;
+    }
+
+    .grid-item h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .grid-item p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <a
+      class="hero-link"
+      href="https://apps.apple.com/tr/app/konu%C5%9Fma-s%C4%B1nav%C4%B1/id6759739162?l=tr"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Konuşma Sınavı uygulamasını App Store'da aç"
+    >
+      <img class="hero-icon" src="icon.png" alt="Konuşma Sınavı" />
+    </a>
+    <a
+      class="hero-app-title"
+      href="https://apps.apple.com/tr/app/konu%C5%9Fma-s%C4%B1nav%C4%B1/id6759739162?l=tr"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Konuşma Sınavı
+    </a>
+    <h1>Gizlilik Politikası</h1>
+    <a
+      class="hero-download-link"
+      href="https://apps.apple.com/tr/app/konu%C5%9Fma-s%C4%B1nav%C4%B1/id6759739162?l=tr"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      (uygulamayı indir)
+    </a>
+    <a
+      class="hero-download-link"
+      href="https://dalgali.github.io/konusmasinavi/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Destek ve hakkında sayfası
+    </a>
+    <p>
+      Konuşma Sınavı uygulamasında veriler öncelikle cihazınızda saklanır.
+      iCloud senkronizasyonu açıksa verileriniz aynı Apple Kimliği ile kullandığınız
+      cihazlar arasında Apple iCloud altyapısı üzerinden senkronize edilebilir.
+      Bu metin, verilerin nasıl işlendiğini açık ve sade şekilde özetler.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">Son güncelleme: Mayıs 2026</span>
+      <span class="badge">Reklam / İzleme Yok</span>
+      <span class="badge">Yerel Veri + iCloud</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-label">Uygulama Hakkında</div>
+    <section class="card">
+      <div class="card-inner">
+        <h2>Konuşma Sınavı Değerlendirme Uygulaması</h2>
+        <p>
+          Konuşma Sınavı; Türkçe konuşma sınavı, Türk Dili ve Edebiyatı konuşma sınavı
+          ve İngilizce konuşma sınavı değerlendirmelerinde kullanılabilen bir öğretmen
+          uygulamasıdır. Konuşma sınavı ölçeği, değerlendirme rubriği, not listesi,
+          PDF/Excel çıktısı ve e-Okul'a manuel not girişi sürecini destekler.
+        </p>
+      </div>
+    </section>
+
+    <div class="section-label">Özet</div>
+    <section class="card">
+      <div class="card-inner">
+        <h2>Verilerinizin Kontrolü Sizde</h2>
+        <p>
+          Öğrenci listeleri, değerlendirmeler, ses kayıtları ve raporlar cihaz
+          üzerinde saklanır. iCloud senkronizasyonu açıksa bu veriler aynı Apple
+          Kimliği ile kullandığınız cihazlar arasında Apple iCloud altyapısı
+          üzerinden senkronize edilebilir. Geliştiriciye ait ayrı bir sunucuya
+          otomatik veri aktarımı yapılmaz.
+        </p>
+      </div>
+      <div class="list">
+        <div class="list-item"><span class="dot"></span><p>Veriler cihazınızda saklanır; iCloud senkronizasyonu tercihinize bağlıdır.</p></div>
+        <div class="list-item"><span class="dot"></span><p>Reklam, analitik veya izleme aracı yok.</p></div>
+        <div class="list-item"><span class="dot"></span><p>Yedekler AES‑GCM ile şifrelenir.</p></div>
+      </div>
+    </section>
+
+    <div class="section-label">Veri İşleme</div>
+    <section class="card">
+      <div class="grid">
+        <div class="grid-item">
+          <h3>Toplanan Veriler</h3>
+          <p>Öğrenci listeleri, notlar, rubrik sonuçları, ses kayıtları, kullanılan konu kayıtları, yerel ve iCloud ile senkronize edilebilen uygulama verileri.</p>
+        </div>
+        <div class="grid-item">
+          <h3>İşleme Amacı</h3>
+          <p>Uygulamanın çalışması, değerlendirme, raporlama, güvenli yedekleme, cihazlar arası senkronizasyon ve kullanıcının başlattığı dışa aktarma işlemleri.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-label">iCloud Senkronizasyonu</div>
+    <section class="card">
+      <div class="card-inner">
+        <h2>Apple iCloud Kullanımı</h2>
+        <p>
+          iCloud senkronizasyonu açıksa öğrenci listeleri, değerlendirme verileri,
+          kullanılan konu kayıtları, ayarlarla ilgili uygulama verileri ve ses kayıtları
+          aynı Apple Kimliği ile giriş yapılan cihazlarınız arasında Apple iCloud
+          altyapısı üzerinden senkronize edilebilir. Bu veriler geliştiriciye ait
+          ayrı bir sunucuya gönderilmez; iCloud kullanımı Apple hesabınızın ve
+          iCloud ayarlarınızın kapsamındadır. iCloud senkronizasyonunu uygulama
+          ayarlarından kapatabilirsiniz.
+        </p>
+      </div>
+    </section>
+
+    <div class="section-label">Geri Bildirim</div>
+    <section class="card">
+      <div class="card-inner">
+        <h2>İletişim & Geri Bildirim</h2>
+        <p>
+          “İletişim & Geri Bildirim” formu ile sadece sizin yazdığınız bilgiler
+          (tür, sayfa, mesaj) iletilir. Bu alan uygulamada “Ayarlar > İletişim & Geri Bildirim”
+          menüsünden erişilir.
+        </p>
+        <div class="callout">
+          Öğrenci verileri, değerlendirme kayıtları veya ses dosyaları bu form üzerinden gönderilmez.
+          Geri bildirimde yalnızca yazdığınız içerik iletilir; geliştirici IP gibi meta verileri görmez.
+        </div>
+      </div>
+    </section>
+
+    <div class="section-label">Ses Kayıtları</div>
+    <section class="card">
+      <div class="card-inner">
+        <h2>Mikrofon Kullanımı</h2>
+        <p>
+          Ses kayıtları cihazınızda saklanır. iCloud senkronizasyonu açıksa kayıtlar
+          aynı Apple Kimliği ile kullandığınız cihazlar arasında Apple iCloud üzerinden
+          senkronize edilebilir. Kayıtları Ayarlar bölümünden tamamen silebilirsiniz.
+          Ses verisi geliştiriciye ait bir sunucuya gönderilmez ve üçüncü taraflarla
+          paylaşılmaz.
+        </p>
+      </div>
+    </section>
+
+    <div class="section-label">Yedekleme ve Paylaşım</div>
+    <section class="card">
+      <div class="card-inner">
+        <h2>Yedekleme & Dışa Aktarma</h2>
+        <p>
+          Yedek dosyaları ve PDF/Excel raporları cihaz üzerinde oluşturulur. Yedekler
+          AES‑GCM ile şifrelenir; anahtar güvenli Keychain’de tutulur. iCloud Keychain
+          açıksa anahtar cihazlar arasında senkronize olabilir. Dışa aktarma ve paylaşım
+          işlemleri yalnızca sizin başlatmanızla gerçekleşir. “Cihaza Aktar”,
+          AirDrop veya paylaşım seçeneklerini kullandığınızda paylaşılan içerik,
+          seçtiğiniz cihaz, üçüncü taraf uygulama veya servislere aktarılabilir.
+          Dışa aktarılan grafik veya istatistik görselleri, kullanıcının isteğiyle
+          Fotoğraflar uygulamasına kaydedilebilir. Bu işlem yalnızca kullanıcı
+          tarafından başlatılır ve görseller cihaz dışına otomatik olarak gönderilmez.
+        </p>
+      </div>
+    </section>
+
+    <div class="section-label">App Store Değerlendirmesi</div>
+    <section class="card">
+      <div class="card-inner">
+        <h2>Değerlendirme İsteği</h2>
+        <p>
+          Uygulama, uygun zamanlarda Apple’ın StoreKit sistemi aracılığıyla App Store
+          değerlendirme isteği gösterebilir. Bu işlem Apple tarafından yönetilir;
+          geliştirici bu işlem üzerinden kişisel veri toplamaz.
+        </p>
+      </div>
+    </section>
+
+    <div class="section-label">Biyometrik Doğrulama</div>
+    <section class="card">
+      <div class="card-inner">
+        <h2>Face ID / Touch ID</h2>
+        <p>
+          Biyometrik veriler Apple tarafından yönetilir; uygulama bu verilere erişmez.
+          Uygulama yalnızca doğrulama sonucunu (başarılı/başarısız) alır.
+        </p>
+      </div>
+    </section>
+
+    <div class="section-label">Veri Saklama</div>
+    <section class="card">
+      <div class="card-inner">
+        <h2>Saklama Süresi ve Silme</h2>
+        <p>
+          Veriler cihazınızda siz silene kadar kalır. “Ayarlar > Tüm Verileri Sil”
+          seçeneğiyle kalıcı olarak silinebilir. Uygulamayı kaldırmak cihazdaki yerel
+          verileri kaldırır. iCloud senkronizasyonu kullanıyorsanız, iCloud’da
+          saklanan veriler Apple hesabınız ve iCloud ayarlarınız kapsamında yönetilir.
+        </p>
+      </div>
+    </section>
+
+    <div class="section-label">Çocukların Gizliliği</div>
+    <section class="card">
+      <div class="card-inner">
+        <h2>Çocuklara Yönelik Kullanım</h2>
+        <p>
+          Uygulama öğretmen kullanımını hedefler. Reklam, analitik, izleme veya
+          çocuklara yönelik pazarlama içermez. Öğrenci verileri yalnızca uygulamanın
+          eğitim ve değerlendirme amaçlı işlevleri için kullanıcı tarafından girilir.
+        </p>
+      </div>
+    </section>
+
+    <div class="section-label">Güncellemeler</div>
+    <section class="card">
+      <div class="card-inner">
+        <h2>Politika Değişiklikleri</h2>
+        <p>
+          Politika güncellendiğinde bu sayfa revize edilir ve “Son güncelleme” tarihi değiştirilir.
+        </p>
+      </div>
+    </section>
+
+    <div class="footer">
+      Bu gizlilik politikası, Konuşma Sınavı uygulamasının App Store sürümü için geçerlidir.
+    </div>
+  </main>
+</body>
+</html>
