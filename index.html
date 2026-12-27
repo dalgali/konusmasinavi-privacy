@@ -6,6 +6,21 @@
   <title>Konuşma Sınavı – Gizlilik Politikası</title>
   <meta name="description" content="Konuşma Sınavı gizlilik politikası. Yerel veri saklama, kapatılabilen iCloud ve ses senkronizasyonu, şifreli yedekler, Formspree geri bildirim hizmeti, veri silme ve öğrenci verilerinin kullanım sorumluluğu hakkında bilgiler." />
   <meta name="keywords" content="konuşma sınavı, konuşma sınavı gizlilik politikası, konuşma sınavı ölçeği, Türkçe konuşma sınavı, edebiyat konuşma sınavı, Türk Dili ve Edebiyatı konuşma sınavı, İngilizce konuşma sınavı, MEB konuşma sınavı, konuşma sınavı değerlendirme, konuşma sınavı rubriği, konuşma sınavı değerlendirme ölçeği, öğretmen uygulaması" />
+  <!-- iPhone/iPad Safari'de Apple'ın kendi App Store şeridi -->
+  <meta name="apple-itunes-app" content="app-id=6759739162" />
+  <!-- Diğer tarayıcılarda sayfadaki .app-banner görünür; Safari'de iki şerit üst üste çıkmasın -->
+  <script>
+    (function () {
+      var ua = navigator.userAgent;
+      var ios = /iPhone|iPad|iPod/.test(ua) ||
+        (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var safari = /Version\/[\d.]+.*Safari\//.test(ua) &&
+        !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|DuckDuckGo|YaBrowser/.test(ua) && !navigator.brave;
+      var closed = false;
+      try { closed = sessionStorage.getItem('app-banner-closed') === '1'; } catch (e) {}
+      if ((ios && safari) || closed) document.documentElement.className += ' no-app-banner';
+    })();
+  </script>
   <style>
     :root {
       --blue: #0077FF;
@@ -225,9 +240,72 @@
     @media (max-width: 720px) {
       .grid { grid-template-columns: 1fr; }
     }
+
+    /* APP STORE ŞERİDİ */
+    .app-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .no-app-banner .app-banner { display: none; }
+    .app-banner-link {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      min-width: 0;
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .app-banner-icon { width: 48px; height: 48px; border-radius: 11px; flex: none; }
+    .app-banner-text { flex: 1 1 130px; min-width: 0; line-height: 1.3; }
+    .app-banner-name { display: block; font-size: 16px; font-weight: 600; }
+    .app-banner-sub { display: block; font-size: 13px; color: var(--text-secondary); }
+    .app-banner-button {
+      flex: none;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: var(--blue-dark);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .app-banner-close {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      border: 0;
+      background: none;
+      color: var(--text-secondary);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .app-banner-link:focus-visible,
+    .app-banner-close:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    @media print { .app-banner { display: none; } }
   </style>
 </head>
 <body>
+  <aside class="app-banner" aria-label="App Store">
+    <a class="app-banner-link" href="https://apps.apple.com/tr/app/konu%C5%9Fma-s%C4%B1nav%C4%B1/id6759739162?l=tr" target="_blank" rel="noopener noreferrer">
+      <img class="app-banner-icon" src="icon.png" alt="" width="48" height="48" />
+      <span class="app-banner-text">
+        <span class="app-banner-name">Konuşma Sınavı</span>
+        <span class="app-banner-sub">App Store'da ücretsiz</span>
+      </span>
+      <span class="app-banner-button">İndir</span>
+    </a>
+    <button class="app-banner-close" type="button" aria-label="Şeridi kapat"
+      onclick="document.documentElement.className += ' no-app-banner'; try { sessionStorage.setItem('app-banner-closed', '1'); } catch (e) {}">×</button>
+  </aside>
   <header class="hero">
     <a
       class="hero-link"
